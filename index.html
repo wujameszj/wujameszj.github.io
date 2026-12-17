@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0e1622">
+<title>Zhou Ji (James) Wu</title>
+<meta name="description" content="Zhou Ji (James) Wu is a PhD student at Keio University. His research covers image and video enhancement and restoration, computational photography, and visual quality assessment.">
+<link rel="canonical" href="https://wujameszj.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wujameszj.github.io/">
+<meta property="og:title" content="Zhou Ji (James) Wu">
+<meta property="og:description" content="PhD student at Keio University. Research in image and video processing.">
+<style>
+  /* Inter for text, Space Grotesk for headings. Self-hosted, SIL Open Font License. */
+  @font-face {
+    font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap;
+    src: url(fonts/inter-latin-wght-normal.woff2) format("woff2");
+    unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+  }
+  @font-face {
+    font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap;
+    src: url(fonts/inter-latin-ext-wght-normal.woff2) format("woff2");
+    unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
+  }
+  @font-face {
+    font-family: "Inter"; font-style: italic; font-weight: 100 900; font-display: swap;
+    src: url(fonts/inter-latin-wght-italic.woff2) format("woff2");
+    unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+  }
+  @font-face {
+    font-family: "Space Grotesk"; font-style: normal; font-weight: 300 700; font-display: swap;
+    src: url(fonts/space-grotesk-latin-wght-normal.woff2) format("woff2");
+    unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+  }
+  @font-face {
+    font-family: "Space Grotesk"; font-style: normal; font-weight: 300 700; font-display: swap;
+    src: url(fonts/space-grotesk-latin-ext-wght-normal.woff2) format("woff2");
+    unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+  }
+
+  :root {
+    color-scheme: dark;
+    --paper: #0e1622;        /* page background: deep navy */
+    --ink: #f4f7fb;          /* headings */
+    --text: #d5dde8;         /* running text */
+    --muted: #9aa7b8;        /* venues, captions */
+    --tint: #182334;         /* behind images while they load, empty teaser slots */
+    --tint-line: #33425a;    /* thin borders */
+    --link: #8fc1ff;
+    --link-hover: #c4dfff;
+    --heading-font: "Space Grotesk", "Inter", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--text);
+    font-family: "Inter", system-ui, sans-serif;
+    font-size: 16.5px;
+    line-height: 1.65;
+    font-kerning: normal;
+  }
+  main { max-width: 980px; margin: 0 auto; padding: 72px 32px 96px; }
+
+  a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { color: var(--link-hover); text-decoration-thickness: 2px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 2px; }
+  summary:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+
+  /* ---------- Introduction ---------- */
+  /* Three pieces on a small grid: the name block and the bio on the left, the photo with the contact icons on the right. */
+  .intro {
+    display: grid; grid-template-columns: minmax(0, 1fr) 160px; column-gap: 56px; align-items: start;
+    grid-template-areas: "id side" "bio side";
+  }
+  .profile { display: contents; }
+  .id { grid-area: id; }
+  .bio { grid-area: bio; }
+  .side { grid-area: side; }
+  h1 {
+    margin: 0;
+    color: var(--ink);
+    font-family: var(--heading-font);
+    font-size: clamp(2rem, 5.2vw, 2.75rem);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    text-wrap: balance;   /* on narrow screens the name breaks evenly, not leaving one word alone */
+  }
+  .role { margin: 10px 0 24px; color: var(--muted); font-size: 18px; line-height: 1.4; text-wrap: balance; }
+  .bio p { margin: 0 0 1em; max-width: 33em; text-wrap: pretty; }   /* avoids a lone last word */
+  .bio p:last-child { margin-bottom: 0; }
+  /* The background paragraphs fold away behind a small "..." button. It is a plain details element, so it works
+     without JavaScript, from the keyboard, and with the browser's find-in-page. */
+  .more { margin: 0; max-width: 33em; }
+  .more > summary {
+    display: inline-flex; align-items: center; justify-content: center; min-width: 46px; height: 32px; padding: 0 13px;
+    border: 1px solid var(--tint-line); border-radius: 16px; color: var(--muted); cursor: pointer; list-style: none;
+    user-select: none; -webkit-user-select: none;
+  }
+  .more > summary::-webkit-details-marker { display: none; }
+  .more > summary:hover { color: var(--ink); border-color: var(--muted); }
+  .more > summary::before { content: "\2022\2022\2022"; margin-right: -3px; font-size: 13px; line-height: 1; letter-spacing: 3px; }
+  .more[open] > summary::before {   /* unfolded: the dots become a small upward arrow */
+    content: ""; width: 7px; height: 7px; margin: 4px 0 0; border: solid currentColor; border-width: 2px 0 0 2px; transform: rotate(45deg);
+  }
+  .bio .more > p { margin: 1em 0 0; }   /* space above each unfolded paragraph, none below the last one */
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* Contact links: a short list under the photo, one link per row, a symbol and then the name. */
+  .contact { display: grid; width: fit-content; margin: 14px auto 0; font-size: 14px; line-height: 1.3; }
+  .contact a { display: flex; align-items: center; gap: 9px; min-height: 34px; padding: 0 7px; border-radius: 8px; color: var(--text); text-decoration: none; }
+  .contact a:hover { background: var(--tint); color: var(--link-hover); }
+  .contact .place { display: flex; align-items: center; gap: 9px; min-height: 34px; padding: 0 7px; color: var(--muted); }
+  .contact svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .contact .email-text { padding: 2px 7px; }
+  .decoy { display: none; }
+  .nw { white-space: nowrap; }   /* keeps a short hyphenated word on one line */
+  .portrait {
+    display: block; width: 160px; height: 160px; object-fit: cover; border-radius: 50%; background: var(--tint);
+    pointer-events: none; -webkit-user-drag: none; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none;   /* no drag, no "Save image as" */
+  }
+
+  /* ---------- Sections ---------- */
+  h2 { margin: 80px 0 28px; color: var(--ink); font-family: var(--heading-font); font-size: 26px; font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; }
+  .intro + section > h2 { margin-top: 48px; }   /* the first heading sits closer to the introduction */
+
+  .work { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 36px; align-items: start; margin: 0 0 52px; }
+  .work figure { margin: 0; }
+  .work figure img, .work figure video { display: block; width: 100%; height: auto; border-radius: 8px; background: var(--tint); }
+  .slot {
+    display: grid; place-items: center;
+    aspect-ratio: 16 / 9; padding: 0 1rem;
+    border: 1px dashed var(--tint-line); border-radius: 8px;
+    background: repeating-linear-gradient(135deg, var(--tint) 0 9px, #1d2a3e 9px 18px);
+    color: var(--muted); font-size: 14px; text-align: center;
+  }
+  .work h3 { margin: -0.2rem 0 0.3rem; color: var(--ink); font-family: var(--heading-font); font-size: 20px; font-weight: 400; line-height: 1.32; }
+  .work h3 a { color: inherit; text-decoration-color: #5b6f8f; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .work h3 a:hover { color: var(--link-hover); text-decoration-color: currentColor; text-decoration-thickness: 1px; }
+  .work p { margin: 0 0 0.25rem; }
+  .authors strong { font-weight: 600; color: var(--ink); }
+  .venue { color: var(--muted); }
+  .venue em { font-style: normal; }
+  .work .award {
+    display: inline-block; margin: 4px 0 8px; padding: 5px 11px; border-radius: 6px;
+    background: #3a2c12; color: #f6c97a; font-size: 14px; font-weight: 600; line-height: 1.3;
+  }
+  .links a + a { margin-left: 0.9em; }
+  .note { color: var(--muted); font-size: 0.9rem; }
+
+  /* ---------- Before/after slider ----------
+     Two pictures of the same size, one on top of the other. The top one ("before") is cut off at the line.
+     Drag anywhere on the picture, or move to it with the Tab key and use the arrow keys. */
+  .compare-frame {
+    --pos: 50%;
+    position: relative; overflow: hidden; border-radius: 8px; background: var(--tint);
+    cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+  }
+  .work figure .compare-frame img, .work figure .compare-frame video { border-radius: 0; pointer-events: none; -webkit-user-drag: none; }
+  .work figure .compare-before {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;
+    clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+  }
+  .compare-handle {
+    position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px;
+    background: #ffffff; box-shadow: 0 0 0 1px rgba(14, 22, 34, 0.5); pointer-events: none;
+  }
+  .compare-handle::after {
+    content: ""; position: absolute; top: 50%; left: 50%; width: 34px; height: 34px; transform: translate(-50%, -50%);
+    border-radius: 50%; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+    background: #ffffff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%230e1622' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.5 6l-4 4 4 4M12.5 6l4 4-4 4'/%3E%3C/svg%3E") center / 20px 20px no-repeat;
+  }
+  /* Legends on the pictures. On a slider, each label is cut off at the line together with its picture,
+     so keep a label shorter than half the picture: about 16 characters. */
+  .legend {
+    position: absolute; top: 8px; left: 8px; max-width: calc(100% - 16px); padding: 4px 8px; border-radius: 6px;
+    background: #0e1622; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.5);
+    color: #f4f7fb; font-size: 12px; font-weight: 600; line-height: 1.25; white-space: nowrap;
+  }
+  .compare-tag { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
+  .compare-tag-before { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+  .compare-tag-after { clip-path: inset(0 0 0 var(--pos)); }
+  .compare-tag-after .legend { left: auto; right: 8px; }
+  .pictured { position: relative; }
+  .swatch { display: inline-block; width: 14px; height: 10px; margin-right: 6px; border: 2px solid #4fd23c; border-radius: 3px; vertical-align: -1px; }
+  .compare-frame input { position: absolute; top: 0; left: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
+  .compare-frame:focus-within { outline: 2px solid var(--link); outline-offset: 3px; }
+  /* Pause and play, on a slider that holds two video clips */
+  .compare-pause {
+    position: absolute; left: 8px; bottom: 8px; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+    background: #0e1622 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='%23f4f7fb'%3E%3Crect x='2.5' y='2' width='3' height='10' rx='1'/%3E%3Crect x='8.5' y='2' width='3' height='10' rx='1'/%3E%3C/svg%3E") center / 14px 14px no-repeat;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.5);
+  }
+  .compare-pause[aria-pressed="true"] { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='%23f4f7fb'%3E%3Cpath d='M4 2.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L4.9 1.7a.6.6 0 0 0-.9.5z'/%3E%3C/svg%3E"); }
+
+  /* ---------- Japanese text (one presentation title) ----------
+     Inter and Space Grotesk have no kana or kanji, so name the Gothic faces each system ships. */
+  :lang(ja) { font-family: "Inter", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", "Noto Sans CJK JP", sans-serif; line-break: strict; }
+  h1, h2, .work h3 { font-family: var(--heading-font); }   /* repeated after :lang(ja) so headings keep their typeface */
+  em:lang(ja) { font-style: normal; }
+  h3:lang(ja) { text-wrap: balance; word-break: auto-phrase; line-height: 1.45; }   /* break between phrases, not inside a word */
+
+  @media (max-width: 760px) {
+    main { padding: 40px 20px 56px; }
+    .intro { grid-template-columns: 1fr; grid-template-areas: "id" "side" "bio"; }   /* name, affiliation, photo with contact links, bio */
+    .role { margin-bottom: 20px; }
+    /* Photo on the left with the place under it, contact links on the right. The rows of the contact list join
+       this grid directly, so the place can sit under the photo while the links stay beside it. */
+    .side { display: grid; grid-template-columns: auto auto; justify-content: start; align-items: center; column-gap: 14px; margin-bottom: 24px; }
+    .portrait { grid-column: 1; grid-row: 1 / span 3; justify-self: center; width: 120px; height: 120px; }
+    .contact { display: contents; }
+    .contact a { grid-column: 2; min-height: 44px; }   /* taller rows where fingers do the pointing */
+    .contact noscript { grid-column: 2; }
+    .contact .place { grid-column: 1; grid-row: 4; justify-self: center; min-height: 0; padding: 6px 0 0; gap: 6px; font-size: 13px; }
+    .more > summary { min-width: 56px; height: 40px; border-radius: 20px; }
+    .work { grid-template-columns: 1fr; gap: 14px; }
+    .work figure, .slot { max-width: 340px; }
+    h2 { margin-top: 56px; }
+    .intro + section > h2 { margin-top: 36px; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <!-- ============ Introduction ============ -->
+  <header class="intro">
+    <aside class="profile">
+      <div class="id">
+        <h1>Zhou Ji (James) Wu</h1>
+        <p class="role">PhD student, <a href="https://hvrl.ics.keio.ac.jp/">Hyper Vision Research Laboratory</a> (Prof. Hideo Saito), Keio University</p>
+      </div>
+      <div class="side">
+        <!-- Profile photo: a small file on purpose (288 x 288), so nobody can download a high-resolution copy.
+             The file itself is already cut to a circle: its corners hold only the page's background colour.
+             The page also keeps the photo from being dragged out or saved from the right-click menu. That stops
+             casual copying only; a screenshot still works. -->
+        <img class="portrait" src="images/profile.jpg" width="160" height="160" alt="Portrait of Zhou Ji (James) Wu" draggable="false">
+        <!-- Contact links: one row each, a small symbol and the name. The symbols are plain drawings made for this page:
+             map pin, envelope, branch diagram (for code), profile card. -->
+        <p class="contact">
+          <!-- Where he is based: a plain row, not a link. -->
+          <span class="place"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>Tokyo</span>
+          <!-- Email. The address is never written in the page source in plain form, so address harvesters cannot read it.
+               The page shows only the word "Email"; the browser puts the address together for the link itself.
+               To change it, edit data-user and data-domain, and the two halves in the noscript line below.
+               Leave the "decoy" span in place: it is never shown. -->
+          <a class="email" data-user="jameswu" data-domain="keio.jp"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><span class="label">Email</span></a>
+          <a href="https://github.com/wujameszj" title="github.com/wujameszj"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="8" r="2.2"/><path d="M6 7.2v9.6"/><path d="M18 10.2c0 3.6-3 4.6-6 4.8-2.6.2-4.6.6-5.6 1.9"/></svg><span class="label">GitHub</span></a>
+          <a href="https://www.linkedin.com/in/wujameszj" title="linkedin.com/in/wujameszj"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><circle cx="8.5" cy="10.6" r="2.1"/><path d="M5.2 16.2c.5-1.7 1.7-2.6 3.3-2.6s2.8.9 3.3 2.6"/><path d="M14.8 9.8h3.7M14.8 13.200h3.7"/></svg><span class="label">LinkedIn</span></a>
+          <!-- For a CV, add:  <a href="cv.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg><span class="label">CV</span></a>  -->
+          <noscript><span class="email-text">jameswu<span class="decoy">.invalid</span>&#64;keio.jp</span></noscript>
+        </p>
+      </div>
+    </aside>
+    <div class="bio">
+      <p>James&rsquo;s research is driven by a central question: how can we process, compress, and enhance images and videos while preserving their fidelity and perceptual quality? His interests span low-level vision, computational photography, and visual quality assessment. He is particularly interested in making state-of-the-art models and techniques efficient enough to run on consumer hardware.</p>
+      <!-- Background and the invitation to get in touch: folded away behind a small "..." button so the introduction stays short.
+           Add the word  open  inside the details tag below to show it unfolded from the start. -->
+      <details class="more">
+        <summary title="More about his background"><span class="sr-only">More about his background</span></summary>
+        <p>Before starting his PhD, he served as an officer in the Royal Canadian Air Force and worked at the Department of National Defence, where he curated large-scale datasets, trained deep learning models, and applied unsupervised learning to natural language processing and semantic multimedia search.</p>
+        <p>He holds a professional master&rsquo;s in data science (MCS-DS, GPA 3.95) from the University of Illinois Urbana-Champaign and a bachelor&rsquo;s in computer science from the Royal Military College of Canada, where he graduated at the top of his program.</p>
+        <p>Outside research, James dances ballroom, trains in aikido, and swims four times a week. He welcomes collaboration and informal discussions. Please feel free to get in touch.</p>
+      </details>
+    </div>
+  </header>
+
+  <!-- ============ Publications ============ -->
+  <section>
+    <h2>Publications</h2>
+
+    <article class="work">
+      <figure>
+        <!-- Before/after slider. First picture: shown right of the line. Second (compare-before): shown left of it.
+             Both files must have the same width and height. The two "legend" labels sit on the pictures. -->
+        <div class="compare-frame">
+          <img src="images/foreground-relighting-ours.jpg" width="680" height="509" alt="A weathered basketball hoop placed on a sunny beach and relit by our method: the hoop and net keep their shape">
+          <img class="compare-before" src="images/foreground-relighting-baseline.jpg" width="680" height="509" alt="The same hoop relit by the IC-Light baseline: the net has lost its shape">
+          <span class="compare-tag compare-tag-before" aria-hidden="true"><span class="legend">IC-Light baseline</span></span>
+          <span class="compare-tag compare-tag-after" aria-hidden="true"><span class="legend">Ours</span></span>
+          <span class="compare-handle" aria-hidden="true"></span>
+          <input type="range" min="0" max="100" value="50" aria-label="Position of the line between the baseline and our result">
+        </div>
+      </figure>
+      <div>
+        <h3>Maintaining Foreground Fidelity during Background-Conditioned Object Relighting</h3>
+        <p class="authors"><strong>Zhou Ji Wu</strong></p>
+        <p class="venue"><em>Manuscript in preparation</em></p>
+        <!-- When it is out, wrap the title above in a link:  <a href="ARXIV_URL"> ... </a>  -->
+      </div>
+    </article>
+
+    <article class="work">
+      <figure>
+        <!-- A slider over two video clips of the same length. Each clip's "poster" is the still shown before it plays.
+             The clips play together, silently and in a loop; the round button pauses them. -->
+        <div class="compare-frame" data-video>
+          <video src="images/divide-and-conquer-result.mp4" poster="images/divide-and-conquer-result.jpg" width="680" height="516" muted loop playsinline preload="metadata" aria-label="A simulated surgery scene after inpainting: the hands and instrument are gone"></video>
+          <video class="compare-before" src="images/divide-and-conquer-input.mp4" poster="images/divide-and-conquer-input.jpg" width="680" height="516" muted loop playsinline preload="metadata" aria-label="The same scene before inpainting, with gloved hands and an instrument over the patient"></video>
+          <span class="compare-tag compare-tag-before" aria-hidden="true"><span class="legend">Input</span></span>
+          <span class="compare-tag compare-tag-after" aria-hidden="true"><span class="legend">Ours</span></span>
+          <span class="compare-handle" aria-hidden="true"></span>
+          <input type="range" min="0" max="100" value="50" aria-label="Position of the line between the input and our result">
+          <button type="button" class="compare-pause" aria-label="Pause video" aria-pressed="false"></button>
+        </div>
+      </figure>
+      <div>
+        <h3><a href="https://ieeexplore.ieee.org/document/10635490">Divide and Conquer: Video Inpainting for Diminished Reality in Low-Resource Settings</a></h3>
+        <p class="authors"><strong>Zhou Ji Wu</strong>*, Ryosuke Seshimo*, Hideo Saito, Mariko Isogawa</p>
+        <p class="venue"><em>IEEE International Symposium on Biomedical Imaging (ISBI)</em>, 2024</p>
+        <p class="award">Best Method Award, DREAMING Challenge</p>
+        <p class="links">
+          <a href="https://github.com/wujameszj/divide_and_conquer">code</a><a href="https://dreaming.grand-challenge.org">DREAMING Challenge</a>
+        </p>
+        <p class="note">* Equal contribution</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============ Conference presentations ============ -->
+  <section>
+    <h2>Conference presentations</h2>
+
+    <article class="work">
+      <figure>
+        <div class="pictured">
+          <img src="images/vm-tool-febs.jpg" width="480" height="343" alt="Microscope image of a cell network with each detected tube outlined in green and numbered">
+          <span class="legend" aria-hidden="true"><i class="swatch"></i>VM tubes</span>
+        </div>
+      </figure>
+      <div>
+        <h3><a href="https://febs.onlinelibrary.wiley.com/doi/10.1002/2211-5463.70291#feb470291-sec-2846">Development of a training-free, deep learning-based tool for quantifying vasculogenic mimicry formation</a></h3>
+        <p class="authors">Suzuka Shinozaki, <strong>Zhou Ji Wu</strong>, Ryoya Shimazoe, Ryota Kawahara, Hideo Saito, Siro Simizu</p>
+        <p class="venue"><em>50th FEBS Congress</em>, 2026</p>
+        <p class="note">poster P32.007, <em>FEBS Open Bio</em> 16 (S2)</p>
+      </div>
+    </article>
+
+    <article class="work">
+      <figure>
+        <div class="compare-frame">
+          <img src="images/vm-app-jamr-segmentation.png" width="561" height="421" alt="Black-and-white segmentation of a cell network">
+          <img class="compare-before" src="images/vm-app-jamr-image.jpg" width="561" height="421" alt="The microscope image of the cell network that was segmented">
+          <span class="compare-tag compare-tag-before" aria-hidden="true"><span class="legend">Microscope image</span></span>
+          <span class="compare-tag compare-tag-after" aria-hidden="true"><span class="legend">VM segmentation</span></span>
+          <span class="compare-handle" aria-hidden="true"></span>
+          <input type="range" min="0" max="100" value="50" aria-label="Position of the line between the microscope image and its segmentation">
+        </div>
+      </figure>
+      <div>
+        <h3 lang="ja"><a href="https://www.congre.co.jp/jamr2025/program/files/program.pdf#page=16">機械学習を用いた血管擬態形成能を評価するアプリケーションの開発</a></h3>
+        <p class="authors">Suzuka Shinozaki, <strong>Zhou Ji Wu</strong>, Ryoya Shimazoe, Ryota Kawahara, Hideo Saito, Siro Simizu</p>
+        <p class="venue"><em>34th Annual Meeting of the Japanese Association for Cancer Metastasis</em>, 2025</p>
+        <p class="links"><a href="https://www.keio.ac.jp/en/researcher/100011381/presentations/#:~:text=Zhou%20Ji%20Wu">Keio record</a><span class="note"> &nbsp;poster PS7-1-2</span></p>
+      </div>
+    </article>
+  </section>
+
+</main>
+
+<script>
+  // Build the email link in the browser; the full address is never written in the page source.
+  document.querySelectorAll("a.email").forEach(function (a) {
+    var address = a.dataset.user + "@" + a.dataset.domain;
+    a.href = "mailto:" + address;
+    a.title = address;                                   // the address shows only as a tooltip when the pointer rests on the link
+  });
+
+  // Before/after sliders: the line follows the pointer while it is pressed, and the arrow keys when the slider has focus.
+  document.querySelectorAll(".compare-frame").forEach(function (frame) {
+    var input = frame.querySelector("input");
+    function place(percent) {
+      percent = Math.max(0, Math.min(100, percent));
+      frame.style.setProperty("--pos", percent + "%");
+      return percent;
+    }
+    function follow(e) {
+      var box = frame.getBoundingClientRect();
+      input.value = Math.round(place((e.clientX - box.left) / box.width * 100));
+    }
+    frame.addEventListener("pointerdown", function (e) {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      try { frame.setPointerCapture(e.pointerId); } catch (err) {}
+      follow(e);
+      e.preventDefault();
+    });
+    frame.addEventListener("pointermove", function (e) {
+      if (frame.hasPointerCapture && frame.hasPointerCapture(e.pointerId)) follow(e);
+    });
+    input.addEventListener("input", function () { place(Number(input.value)); });
+    place(Number(input.value));
+  });
+
+  // Sliders that hold two video clips: play both together while the slider is on screen, keep them on the same frame,
+  // and let the round button pause them. Nothing plays by itself for visitors who asked their system for reduced motion.
+  document.querySelectorAll(".compare-frame[data-video]").forEach(function (frame) {
+    var clips = Array.prototype.slice.call(frame.querySelectorAll("video"));
+    var lead = clips[0], other = clips[1];
+    var button = frame.querySelector(".compare-pause");
+    var wanted = !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    var onScreen = true;
+    function update() {
+      clips.forEach(function (clip) {
+        if (wanted && onScreen) { var started = clip.play(); if (started && started.catch) started.catch(function () {}); }
+        else clip.pause();
+      });
+      button.setAttribute("aria-pressed", String(!wanted));
+      button.setAttribute("aria-label", wanted ? "Pause video" : "Play video");
+    }
+    lead.addEventListener("timeupdate", function () {
+      if (Math.abs(other.currentTime - lead.currentTime) > 0.15) other.currentTime = lead.currentTime;
+    });
+    button.addEventListener("pointerdown", function (e) { e.stopPropagation(); });   // do not move the line
+    button.addEventListener("click", function () { wanted = !wanted; update(); });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) { onScreen = entries[0].isIntersecting; update(); }, { threshold: 0.1 }).observe(frame);
+    }
+    update();
+  });
+</script>
+</body>
+</html>
